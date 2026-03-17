@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Financial Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- LEFT PANEL -->
+    <div class="panel panel-primary">
+        <h2>Analysis Results</h2>
+
+        <p><strong>Total Income:</strong> ₹ {{ income }}</p>
+        <p><strong>Total Expense:</strong> ₹ {{ total_expense }}</p>
+        <p><strong>Balance:</strong> ₹ {{ balance }}</p>
+
+        <hr>
+
+        <p><strong>Rent (Fixed):</strong> ₹ {{ rent }}</p>
+
+        <p class="highlight">
+            Highest Variable Spending: {{ highest }}
+        </p>
+        <p class="highlight low">
+            Lowest Variable Spending: {{ lowest }}
+        </p>
+    </div>
+
+    <!-- CENTER -->
+    <div class="panel panel-chart">
+        <h3>Expense Distribution</h3>
+        <img src="{{ url_for('static', filename='charts/pie.png') }}">
+    </div>
+
+    <!-- RIGHT -->
+    <div class="panel panel-chart">
+        <h3>Comparison</h3>
+        <img src="{{ url_for('static', filename='charts/bar.png') }}">
+    </div>
+
+    <!-- BOTTOM -->
+    <div class="panel panel-summary">
+        <h3>Summary</h3>
+        <p>
+            Your highest variable spending is on <strong>{{ highest }}</strong>.
+            Consider optimizing this category to increase savings.
+        </p>
+    </div>
+
+    <div class="download-area">
+        <a href="/download-report">
+            <button class="download-btn">Download PDF</button>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Financial Analysis Setup</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+    <h1 class="title">Financial Analysis</h1>
+
+    <form method="POST" action="/analyze" class="input-card">
+
+        <div class="date-row">
+            <input type="date" name="start_date" required>
+            <input type="date" name="end_date" required>
+        </div>
+
+        <div class="input-grid">
+            <label>Salary</label><input type="number" name="salary" required>
+
+            <label>Food</label><input type="number" name="food" required>
+
+            <label>Rent (Fixed)</label><input type="number" name="rent" required>
+
+            <label>Shopping</label><input type="number" name="shopping" required>
+
+            <label>Petrol</label><input type="number" name="petrol" required>
+
+            <label>Others</label><input type="number" name="others" required>
+        </div>
+
+        <button class="analyze-btn">Analyze</button>
+    </form>
+</div>
+
+</body>
+</html>
